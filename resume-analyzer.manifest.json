@@ -1,0 +1,89 @@
+{
+  "contract_version": "1.0.3",
+  "identifier": "resume-analyzer",
+  "name": "Resume Analyzer",
+  "description": "Upload resumes, ask a hiring question, and get ranked candidates with sub-scores and evidence.",
+  "version": "1.0.3",
+  "owner": null,
+  "scope": "public",
+  "status": "beta",
+  "inputs": {
+    "file": {
+      "type": "file",
+      "properties": {
+        "uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "filename": {
+          "type": "string"
+        },
+        "contentType": {
+          "type": "string",
+          "enum": [
+            "application/pdf",
+            "text/plain",
+            "text/csv",
+            "text/markdown",
+            "application/json",
+            "application/xml"
+          ]
+        },
+        "sizeBytes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "uri",
+        "filename",
+        "contentType"
+      ]
+    },
+    "request": {
+      "type": "object",
+      "properties": {
+        "question": {
+          "type": "string",
+          "description": "Your evaluation question. You can ask several things in one sentence (e.g. Python and SQL experience). The system uses an LLM to split that into separate questions and scores each resume against each part."
+        }
+      },
+      "required": [
+        "question"
+      ]
+    }
+  },
+  "outputs": {
+    "result": {
+      "type": "object",
+      "properties": {
+        "question": {
+          "type": "string"
+        },
+        "subQuestions": {
+          "type": "array"
+        },
+        "candidates": {
+          "type": "array"
+        },
+        "summary": {
+          "type": "object"
+        },
+        "errors": {
+          "type": "array"
+        },
+        "totalDetected": {
+          "type": "integer"
+        }
+      }
+    }
+  },
+  "icon": null,
+  "health_endpoint_path": null,
+  "metadata": null,
+  "execution": {
+    "type": "http",
+    "mode": "sync",
+    "endpoint": "/run"
+  }
+}
